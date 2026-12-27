@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Miriyala Dhanwinn — build log</title>
+<meta name="description" content="Miriyala Dhanwinn, B.Tech CSE at Amrita Coimbatore. WheelWitness, Second Shift, NodeShare and other things built and written down.">
+<meta property="og:title" content="Miriyala Dhanwinn">
+<meta property="og:description" content="Second-year CSE at Amrita. I build backend tools and keep notes on them here.">
+<meta property="og:image" content="assets/profile.jpg">
+<link rel="icon" href="assets/profile.jpg">
+<style>
+:root{--paper:#fbfaf6;--ink:#1c1a17;--faint:#6f6a61;--rule:#ddd8cc;--pen:#2743a6;--margin:#c4553b;--note:#f3efe3;--code:#f0ede4}
+[data-theme="dark"]{--paper:#171613;--ink:#e8e4da;--faint:#a39c8e;--rule:#37342d;--pen:#93a7ec;--margin:#e08a70;--note:#201e1a;--code:#22201c}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--paper);color:var(--ink);font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:17.5px;line-height:1.62}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+a{color:var(--pen);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+::selection{background:var(--pen);color:var(--paper)}
+.sheet{max-width:920px;margin:0 auto;padding:0 28px 90px 96px;position:relative}
+.sheet::before{content:"";position:absolute;top:0;bottom:0;left:64px;width:1px;background:var(--margin);opacity:.45}
+@media(max-width:760px){.sheet{padding:0 20px 70px}.sheet::before{display:none}}
+.topbar{display:flex;justify-content:space-between;align-items:baseline;padding:22px 0 0;font-size:.82rem;flex-wrap:wrap;gap:8px}
+.topbar .mono{color:var(--faint)}
+.topbar nav a{margin-left:18px;color:var(--ink);text-decoration:none}
+.topbar nav a:hover{color:var(--pen);text-decoration:underline;text-underline-offset:3px}
+#themeBtn{background:none;border:none;font:inherit;font-size:.82rem;color:var(--faint);cursor:pointer;margin-left:18px;padding:0}
+#themeBtn:hover{color:var(--pen)}
+.memo{margin-top:64px;display:grid;grid-template-columns:1fr 168px;gap:44px;align-items:start}
+.memo h1{font-size:clamp(2.5rem,6vw,4rem);line-height:1.02;font-weight:600;letter-spacing:-.015em}
+.memo .sub{margin-top:14px;font-size:1.12rem;max-width:34em}
+.memo dl{margin-top:30px;font-size:.86rem;display:grid;grid-template-columns:92px 1fr;row-gap:5px}
+.memo dt{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--faint);font-size:.78rem;padding-top:2px}
+.memo dd a{word-break:break-all}
+figure.portrait{margin-top:10px}
+figure.portrait img{width:168px;height:210px;object-fit:cover;display:block;border:1px solid var(--rule)}
+figcaption{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.72rem;color:var(--faint);margin-top:8px;line-height:1.5}
+@media(max-width:760px){.memo{grid-template-columns:1fr;margin-top:44px}figure.portrait img{width:132px;height:165px}}
+.currently{margin:58px 0 0 -14px;max-width:640px;background:var(--note);border:1px solid var(--rule);padding:20px 24px 16px;transform:rotate(-.4deg)}
+@media(max-width:760px){.currently{margin-left:0}}
+.currently h2{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--margin);margin-bottom:8px}
+.currently p{font-size:1rem}
+.currently p+p{margin-top:8px}
+h2.sec{font-size:1.55rem;font-weight:600;margin:88px 0 6px;letter-spacing:-.01em}
+.sec-note{color:var(--faint);font-size:.95rem;margin-bottom:30px;max-width:36em}
+.log{border-top:1px solid var(--rule)}
+.entry{display:grid;grid-template-columns:118px 1fr;gap:28px;padding:20px 0 22px;border-bottom:1px solid var(--rule)}
+.entry time{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;color:var(--faint);padding-top:4px;white-space:nowrap}
+.entry h3{font-size:1.08rem;font-weight:600;margin-bottom:4px}
+.entry p{font-size:.99rem;max-width:38em}
+@media(max-width:640px){.entry{grid-template-columns:1fr;gap:4px}}
+table.record{width:100%;border-collapse:collapse;font-size:.94rem;margin-bottom:14px}
+table.record th{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);text-align:left;padding:8px 14px 8px 0;border-bottom:2px solid var(--ink)}
+table.record td{padding:13px 14px 13px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+table.record td:first-child{font-weight:600;white-space:nowrap}
+table.record td.mono{font-size:.82rem;color:var(--faint);white-space:nowrap}
+.table-wrap{overflow-x:auto}
+figure.shot{margin:44px 0 8px}
+figure.shot img{width:100%;display:block;border:1px solid var(--rule)}
+figure.shot figcaption{max-width:44em}
+figure.shot.narrow{max-width:640px;margin-left:auto}
+figure.shot.offset{max-width:760px;margin-left:-34px}
+@media(max-width:760px){figure.shot.offset{margin-left:0}}
+.proj-note{max-width:38em;margin-top:14px;font-size:.99rem}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86em;background:var(--code);padding:1px 5px;border-radius:3px}
+.prose{max-width:38em}
+.prose p+p{margin-top:12px}
+.signoff{margin-top:96px;border-top:2px solid var(--ink);padding-top:30px}
+.signoff .big{font-size:clamp(1.4rem,4vw,2.1rem);font-weight:600;letter-spacing:-.01em;word-break:break-word}
+.signoff p{margin-top:10px;max-width:36em}
+.colophon{margin-top:70px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.74rem;color:var(--faint);line-height:1.9;border-top:1px solid var(--rule);padding-top:18px}
+.colophon a{color:var(--faint)}
+#adminBar{display:none;position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:80;gap:10px;background:var(--paper);border:1px solid var(--ink);padding:10px 14px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:94vw;font-size:.86rem}
+#adminBar.show{display:flex}
+#adminBar button{border:1px solid var(--rule);background:none;color:var(--ink);padding:6px 12px;cursor:pointer;font:inherit;font-size:.84rem}
+#adminBar button:hover{border-color:var(--pen);color:var(--pen)}
+dialog{border:1px solid var(--ink);background:var(--paper);color:var(--ink);width:min(720px,94vw);max-height:88svh;padding:0}
+dialog::backdrop{background:rgba(20,18,14,.55)}
+.admin-in{padding:28px;overflow-y:auto;max-height:88svh;font-size:.95rem}
+.admin-in h2{font-size:1.3rem;margin-bottom:6px}
+.admin-in .note{color:var(--faint);font-size:.88rem;margin-bottom:18px}
+.admin-in label{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;color:var(--faint);margin:18px 0 6px}
+.admin-in input,.admin-in textarea{width:100%;background:none;border:1px solid var(--rule);color:var(--ink);padding:9px 11px;font:inherit;font-size:.94rem}
+.admin-in textarea{min-height:70px;resize:vertical}
+.admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.admin-actions button{border:1px solid var(--ink);background:none;color:var(--ink);padding:8px 16px;cursor:pointer;font:inherit;font-size:.9rem}
+.admin-actions button:hover{color:var(--pen);border-color:var(--pen)}
+.danger{color:var(--margin)!important}
+.toast{position:fixed;bottom:80px;left:50%;transform:translate(-50%,16px);background:var(--ink);color:var(--paper);padding:10px 20px;font-size:.9rem;opacity:0;pointer-events:none;transition:.25s;z-index:90}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="sheet">
+<div class="topbar">
+<span class="mono">dhanwinn / notebook</span>
+<nav>
+<a href="#log">Log</a><a href="#made">Projects</a><a href="#clubs">Clubs</a><a href="#write">Contact</a>
+<button id="themeBtn" title="Toggle theme">dark</button>
+</nav>
+</div>
+
+<header class="memo">
+<div>
+<h1 id="heroName"></h1>
+<p class="sub" id="heroSub"></p>
+<dl>
+<dt>based</dt><dd>Coimbatore, Tamil Nadu (hostel at Amrita; home is Hyderabad)</dd>
+<dt>studying</dt><dd>B.Tech CSE, Amrita Vishwa Vidyapeetham, 2025–2029 — second year, fourth semester</dd>
+<dt>email</dt><dd><a href="mailto:miriyaladhanwinn@gmail.com">miriyaladhanwinn@gmail.com</a></dd>
+<dt>github</dt><dd><a href="https://github.com/miriyaladhanwinn" target="_blank" rel="noopener">github.com/miriyaladhanwinn</a></dd>
+<dt>linkedin</dt><dd><a href="https://www.linkedin.com/in/miriyala-dhanwinn-12a659373" target="_blank" rel="noopener">linkedin.com/in/miriyala-dhanwinn-12a659373</a></dd>
+<dt>resume</dt><dd><a href="assets/Miriyala_Dhanwinn_Resume.pdf" download>one page, PDF</a></dd>
+</dl>
+</div>
+<figure class="portrait">
+<img src="assets/profile.jpg" alt="Miriyala Dhanwinn">
+<figcaption>same photo as GitHub, so you can tell it's me</figcaption>
+</figure>
+</header>
+
+<aside class="currently">
+<h2>Currently — late December 2026</h2>
+<div id="currentlyText"></div>
+</aside>
+
+<h2 class="sec" id="log">Build log</h2>
+<p class="sec-note">Dated entries, newest first. This is most of what December actually looked like.</p>
+<div class="log" id="logEntries"></div>
+
+<h2 class="sec" id="made">Things I've made</h2>
+<p class="sec-note">Five I keep coming back to. The table is the record; screenshots and notes underneath for the three that have something worth showing.</p>
+<div class="table-wrap">
+<table class="record">
+<thead><tr><th>Project</th><th>What it is</th><th>Stack</th><th>Status</th></tr></thead>
+<tbody id="projectRows"></tbody>
+</table>
+</div>
+
+<figure class="shot offset">
+<img src="assets/wheelwitness.jpg" alt="WheelWitness comparing MLX 0.31.2 and 0.32.0 wheels, eight blocking findings">
+<figcaption>WheelWitness on a real case: MLX 0.31.2 → 0.32.0 kept its py.typed marker but dropped eight type stubs. Eight blocking, eleven warnings. Screenshot from the live app, 24 Dec.</figcaption>
+</figure>
+<p class="proj-note">WheelWitness started because a release can look fine and still ship broken — a missing platform wheel, a console script that vanished, stubs that quietly disappeared. It compares two releases file by file and says <em>blocked</em> or not, before anyone publishes. It's on PyPI as v0.1.5, 45 tests, and it also runs in the browser. I helped fix an issue in petrobras/3W along the way; that's a contribution, not an adoption, and I try not to dress it up as more.</p>
+
+<figure class="shot narrow">
+<img src="assets/second-shift.jpg" alt="Second Shift demo comparing an alert answer with and without memory">
+<figcaption>Second Shift demo, memory off vs on. Honest caption: this run is on the local fallback with seeded incidents (INC-1042 and friends), not live production data.</figcaption>
+</figure>
+<p class="proj-note">Second Shift is the HackWithHyderabad build — an incident-response agent that remembers past incidents, so the 3 a.m. alert gets answered with "we saw this in INC-1042, restarting pods didn't help" instead of a generic checklist. Built with Eswar Aditya as team Looping; the final form went in on 17 Dec and we're still waiting on the shortlist. The demo runs, eleven tests pass, and the hosted memory key is still not wired up — that part is parked, and the screenshot above doesn't hide it.</p>
+
+<figure class="shot">
+<img src="assets/nodeshare.jpg" alt="NodeShare terminal showing nodeshare run --help">
+<figcaption><code>nodeshare run --help</code> — no UI to screenshot, it's a CLI. This is the honest picture of it.</figcaption>
+</figure>
+<p class="proj-note">NodeShare is older and quieter: share compute between machines peer-to-peer over Noise-encrypted QUIC tunnels, no central server, no open ports. Written in Go. It hasn't been touched since September, which the table above also says.</p>
+
+<p class="proj-note" style="margin-top:36px">The other two, briefly. <strong>RepoPulse AI</strong> (TypeScript, last touched October) is a repo-maintenance and PR-review tool built around MCP; I'm preparing a talk version of it for Positive Hack Days 2027, and its README currently claims more than it should — fixing that is on the list. <strong>On Duty</strong> (Go, Gin, PostgreSQL, React) is a duty-leave workflow for the Amrita CSE department: student applies, advisor approves, HOD signs off. The screenshots I have of it use sample applications, so they're not on this page.</p>
+
+<h2 class="sec" id="clubs">Where I do this</h2>
+<div class="prose">
+<p>Four club roles at Amrita, which is probably two too many: developer at <strong>Idea Amrita</strong> (the incubator), backend dev at <strong>Init Club</strong>, backend dev and DBA at <strong>ELITE Club</strong>, and frontend for <strong>Anokha</strong>, the techfest. Most of my project time is really hackathon time — build something that works by Sunday night, write down what broke, repeat.</p>
+<p>Tools I actually reach for: Python, Java, C/C++, JavaScript, HTML/CSS, SQL and MongoDB. Go and TypeScript show up in the repos above, so I can read and write them, but they're not where I'm fastest yet.</p>
+<p>Two things from this year I'm keeping on the record: I passed the <strong>Claude Certified Architect – Foundations (CCAR-F)</strong> on 13 December, and I finished the Google Cloud Arcade season in <strong>Diamond League with 41.0 points</strong>, which secured the Trooper swag package. I'm also in the OpenAI Student Collective chapter at Amrita.</p>
+</div>
+
+<div class="signoff" id="write">
+<p class="big">Write to me: <a href="mailto:miriyaladhanwinn@gmail.com">miriyaladhanwinn@gmail.com</a></p>
+<p>Internships, hackathon teams, or telling me a claim on this page is wrong — all welcome. I read everything; replies are faster during semester breaks than during exams.</p>
+</div>
+
+<footer class="colophon">
+set in Palatino/Georgia with ui-monospace for dates and captions — system fonts, nothing to download<br>
+one HTML file, no framework, no tracking; screenshots are from the real apps, captioned as such<br>
+last updated 27 Dec 2026 · <a href="#admin">admin</a> · <a href="assets/Miriyala_Dhanwinn_Resume.pdf" download>resume</a>
+</footer>
+</div>
+
+<div id="adminBar">
+<b class="mono" style="font-size:.8rem">admin</b>
+<button id="openAdmin">edit page</button>
+<button id="exportBtn">export json</button>
+<button id="importBtn">import json</button>
+<button id="resetBtn" class="danger">reset</button>
+<button id="exitAdmin">exit</button>
+<input type="file" id="importFile" accept="application/json" hidden>
+</div>
+
+<dialog id="adminDialog"><div class="admin-in">
+<h2>Edit page</h2>
+<p class="note">Edits save to this browser only (localStorage). To publish, export the JSON and update the defaults in index.html, then redeploy.</p>
+<div id="adminFields"></div>
+<div class="admin-actions">
+<button id="saveAdmin">save</button>
+<button id="closeAdmin">close</button>
+</div>
+</div></dialog>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const LS_KEY = "dhanwinn-portfolio-v3";
+const DEFAULT_DATA = {
+name: "Miriyala Dhanwinn",
+sub: "Second-year CSE student at Amrita, Coimbatore. I build backend tools — mostly things that check, remember, or connect — and this page is the notebook I keep on them.",
+currently: [
+"Semester break, back in the hostel. December was: a certification exam on the 13th, a hackathon submission on the 17th, five project submissions for the Amrita Builders Showcase on the 24th, and registering for more 2027 hackathons than is sensible.",
+"Waiting on: the HackWithHyderabad shortlist (due 24 Dec, still no word), Builders Showcase selection for 6 Jan, and the Arcade prize counter opening so I can claim the Trooper package. Next fixed date is the OpenAI Student Collective Game Jam on 29 Dec."
+],
+log: [
+{date:"27 Dec 2026", title:"Registered for Google Cloud Arcade 2027", body:"The 2026 season closed on the 25th at 41.0 points, Diamond League. Signed up for the 2027 program the same week it was announced — apparently I don't learn. Also built this page today, after a friend looked at the first version and said it read like a template. He was right."},
+{date:"24 Dec 2026", title:"Five submissions in one evening", body:"WheelWitness, Second Shift, RepoPulse AI, NodeShare and On Duty, each submitted separately to the Amrita Builders Showcase between 10:47 and 10:54 p.m. Only five projects get selected campus-wide for the 6 Jan event. The screenshots on this page come from the pack I made that day."},
+{date:"17 Dec 2026", title:"Second Shift submitted", body:"Final form for HackWithHyderabad 4.0 went in with Eswar Aditya as team Looping. The demo is live on Render and the tests pass, but it's running on local fallback memory — the hosted key still isn't wired in. Shortlist was due 24 Dec."},
+{date:"13 Dec 2026", title:"CCAR-F passed", body:"Claude Certified Architect – Foundations. Studied for it alongside semester work, which I would not recommend as a schedule. The badge acceptance on Credly is still sitting in my inbox."},
+{date:"6–14 Dec 2026", title:"WheelWitness, from idea to PyPI", body:"Repo created 6 Dec, v0.1.5 live on PyPI by the 17th, 45 tests. The MLX case in the screenshot — eight type stubs dropped between releases — is the example that convinced me the tool was worth finishing."},
+{date:"Oct–Dec 2026", title:"Arcade season", body:"Six December games, all complete, 41.0 points total and Diamond League. Trooper tier secured through the Build-a-thon; the claim link comes by email when the prize counter opens early next year. 35 lab credits are sitting unused for January badges."}
+],
+projects: [
+{name:"WheelWitness", what:"Offline release gate for Python wheels — catches missing builds, commands, stubs and data files before you publish", stack:"Python", status:"PyPI v0.1.5 · updated 14 Dec 2026", link:"https://github.com/miriyaladhanwinn/wheelwitness"},
+{name:"Second Shift", what:"Incident-response agent with memory of past incidents, built for HackWithHyderabad 4.0 (team Looping)", stack:"Python", status:"submitted 17 Dec · shortlist pending", link:"https://github.com/miriyaladhanwinn/second-shift-incident-agent"},
+{name:"RepoPulse AI", what:"Repo maintenance and PR-review tooling around MCP; talk version in preparation", stack:"TypeScript", status:"updated 23 Oct 2026", link:"https://github.com/miriyaladhanwinn/repo-pulse-ai"},
+{name:"NodeShare", what:"Peer-to-peer compute sharing over Noise-encrypted QUIC tunnels, no central server", stack:"Go", status:"updated 29 Sep 2026", link:"https://github.com/miriyaladhanwinn/nodeshare"},
+{name:"On Duty", what:"Duty-leave and attendance workflow for Amrita CSE — student, advisor, coordinator, HOD", stack:"Go · React", status:"updated 29 Sep 2026", link:"https://github.com/miriyaladhanwinn/on-duty"}
+]
+};
+let data;
+try { data = JSON.parse(localStorage.getItem(LS_KEY)) || structuredClone(DEFAULT_DATA); }
+catch(e){ data = structuredClone(DEFAULT_DATA); }
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function render(){
+$("heroName").textContent = data.name;
+$("heroSub").textContent = data.sub;
+$("currentlyText").innerHTML = data.currently.map(p => `<p>${esc(p)}</p>`).join("");
+$("logEntries").innerHTML = data.log.map(e => `<article class="entry"><time>${esc(e.date)}</time><div><h3>${esc(e.title)}</h3><p>${esc(e.body)}</p></div></article>`).join("");
+$("projectRows").innerHTML = data.projects.map(p => `<tr><td><a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.name)}</a></td><td>${esc(p.what)}</td><td class="mono">${esc(p.stack)}</td><td class="mono">${esc(p.status)}</td></tr>`).join("");
+}
+const savedTheme = localStorage.getItem("dhanwinn-theme-v2");
+if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+const syncThemeBtn = () => $("themeBtn").textContent = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+syncThemeBtn();
+$("themeBtn").onclick = () => {
+const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+document.documentElement.dataset.theme = t;
+localStorage.setItem("dhanwinn-theme-v2", t); syncThemeBtn();
+};
+const toast = msg => { const t = $("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2400); };
+const syncAdmin = () => $("adminBar").classList.toggle("show", location.hash === "#admin" || location.search.includes("admin"));
+addEventListener("hashchange", syncAdmin); syncAdmin();
+function buildAdminFields(){
+$("adminFields").innerHTML = `
+<label>Name</label><input id="f-name" value="${esc(data.name)}">
+<label>Intro line</label><textarea id="f-sub">${esc(data.sub)}</textarea>
+<label>Currently (one paragraph per line)</label><textarea id="f-currently" style="min-height:110px">${esc(data.currently.join("\n"))}</textarea>
+${data.log.map((e,i) => `<label>Log ${i+1} — date</label><input id="f-log-date-${i}" value="${esc(e.date)}"><label>Log ${i+1} — title</label><input id="f-log-title-${i}" value="${esc(e.title)}"><label>Log ${i+1} — entry</label><textarea id="f-log-body-${i}">${esc(e.body)}</textarea>`).join("")}
+${data.projects.map((p,i) => `<label>Project ${i+1} — name</label><input id="f-proj-name-${i}" value="${esc(p.name)}"><label>Project ${i+1} — what it is</label><textarea id="f-proj-what-${i}">${esc(p.what)}</textarea><label>Project ${i+1} — stack / status / link</label><input id="f-proj-stack-${i}" value="${esc(p.stack)}" style="margin-bottom:6px"><input id="f-proj-status-${i}" value="${esc(p.status)}" style="margin-bottom:6px"><input id="f-proj-link-${i}" value="${esc(p.link)}">`).join("")}`;
+}
+$("openAdmin").onclick = () => { buildAdminFields(); $("adminDialog").showModal(); };
+$("closeAdmin").onclick = () => $("adminDialog").close();
+$("saveAdmin").onclick = () => {
+data.name = $("f-name").value; data.sub = $("f-sub").value;
+data.currently = $("f-currently").value.split("\n").map(s => s.trim()).filter(Boolean);
+data.log = data.log.map((e,i) => ({date:$("f-log-date-"+i).value, title:$("f-log-title-"+i).value, body:$("f-log-body-"+i).value}));
+data.projects = data.projects.map((p,i) => ({name:$("f-proj-name-"+i).value, what:$("f-proj-what-"+i).value, stack:$("f-proj-stack-"+i).value, status:$("f-proj-status-"+i).value, link:$("f-proj-link-"+i).value}));
+localStorage.setItem(LS_KEY, JSON.stringify(data));
+render(); $("adminDialog").close(); toast("saved in this browser");
+};
+$("exportBtn").onclick = () => {
+const a = document.createElement("a");
+a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], {type:"application/json"}));
+a.download = "portfolio-data.json"; a.click(); URL.revokeObjectURL(a.href);
+};
+$("importBtn").onclick = () => $("importFile").click();
+$("importFile").onchange = e => {
+const f = e.target.files[0]; if (!f) return;
+f.text().then(t => { try { data = JSON.parse(t); localStorage.setItem(LS_KEY, JSON.stringify(data)); render(); toast("imported"); } catch(err){ toast("that file is not valid JSON"); } });
+};
+$("resetBtn").onclick = () => { localStorage.removeItem(LS_KEY); data = structuredClone(DEFAULT_DATA); render(); toast("reset to defaults"); };
+$("exitAdmin").onclick = () => { location.hash = ""; history.replaceState(null, "", location.pathname); syncAdmin(); };
+render();
+</script>
+</body>
+</html>
